@@ -56,7 +56,7 @@ export function Header() {
           />
           <div className="hdr__cta">
             <Button size="sm" iconRight="arrow-right" href="/contact">
-              Talk about your project
+              Get in touch
             </Button>
           </div>
           <div className="hdr__burger">
@@ -87,7 +87,7 @@ export function Header() {
           </nav>
           <div className="mnav__foot">
             <Button block size="lg" iconRight="arrow-right" href="/contact" onClick={() => setOpen(false)}>
-              Talk about your project
+              Get in touch
             </Button>
             <p className="mnav__note">Tell me what you need to build or fix.</p>
           </div>
