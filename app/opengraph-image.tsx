@@ -1,23 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/data/site";
 
-export const alt = `${SITE_NAME} — web and AI engineering`;
+export const alt = `${SITE_NAME} — websites, automation, and AI`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-async function loadFont(): Promise<ArrayBuffer | null> {
-  try {
-    const fontRes = await fetch(
-      "https://cdn.jsdelivr.net/fontsource/fonts/schibsted-grotesk@5.2.5/latin-500-normal.woff"
-    );
-    return fontRes.ok ? fontRes.arrayBuffer() : null;
-  } catch {
-    return null;
-  }
-}
-
 export default async function OpenGraphImage() {
-  const font = await loadFont();
+  const font = await readFile(join(process.cwd(), "public/fonts/schibsted-grotesk-500.ttf"));
 
   return new ImageResponse(
     (

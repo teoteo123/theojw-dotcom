@@ -1,9 +1,9 @@
-export const SITE_URL = "https://theojw.com";
+export const SITE_URL = "https://www.theojw.com";
 
 export const SITE_NAME = "Theo Wallace";
 
 export const SITE_DESCRIPTION =
-  "Web and AI engineering for small and medium businesses. Sites, dashboards, analytics and integrations — built, launched, and handed over clean.";
+  "Work with Theo Wallace, a freelance software engineer in Raleigh, NC, on websites, custom business tools, API integrations, workflow automation, and practical AI.";
 
 export const NAV = [
   { href: "/", label: "Home" },
@@ -22,9 +22,23 @@ export const CONTACT = {
 export const PERSON_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: SITE_NAME,
   jobTitle: "Software engineer and independent consultant",
   url: SITE_URL,
   email: CONTACT.email,
+  homeLocation: { "@type": "City", name: "Raleigh, North Carolina" },
+  knowsAbout: ["Web development", "Workflow automation", "API integrations", "Generative AI", "Next.js", "TypeScript"],
   sameAs: [CONTACT.linkedin, CONTACT.github],
+} as const;
+
+export const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  inLanguage: "en-US",
+  publisher: { "@id": `${SITE_URL}/#person` },
 } as const;

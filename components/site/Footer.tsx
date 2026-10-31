@@ -7,7 +7,7 @@ export function Footer() {
       <div className="wrap ftr__in">
         <div className="ftr__col" style={{ minWidth: 200 }}>
           <div className="hdr__mark">Theo Wallace</div>
-          <div className="ftr__l">Web and AI engineering for small and medium businesses.</div>
+          <div className="ftr__l">Websites, internal tools, and workflow automation. Raleigh, NC · Available remotely.</div>
         </div>
         <div className="ftr__col">
           <div className="ftr__h">Pages</div>
@@ -29,7 +29,7 @@ export function Footer() {
             GitHub
           </a>
         </div>
-        <div className="ftr__note">Replies within one business day.</div>
+        <div className="ftr__note">Work directly with the person building it.</div>
       </div>
     </footer>
   );

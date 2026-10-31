@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
 import { NAV, SITE_URL } from "@/data/site";
+import { SERVICES } from "@/data/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return NAV.map(({ href }) => ({
-    url: href === "/" ? SITE_URL : `${SITE_URL}${href}`,
-    lastModified: now,
-    changeFrequency: href === "/" ? "weekly" : "monthly",
-    priority: href === "/" ? 1 : 0.7,
-  }));
+  // Omit lastModified rather than claiming every page changed on each build.
+  return [...NAV.map(({ href }) => href), ...SERVICES.map((s) => `/services/${s.slug}`)]
+    .map((path) => ({ url: `${SITE_URL}${path === "/" ? "" : path}` }));
 }

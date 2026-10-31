@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMeta({
-  title: "Services",
+  title: "Web development, automation, and AI services",
   description:
-    "Websites, dashboards, analytics, CMS setups and API integrations for small and medium businesses — scoped, built and handed over.",
+    "Build a website, custom business tool, API integration, or AI prototype with Theo Wallace. Based in Raleigh, NC, and available for remote projects.",
   path: "/services",
 });
 

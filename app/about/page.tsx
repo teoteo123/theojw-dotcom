@@ -1,44 +1,48 @@
+import { PageSchema } from "@/components/site/PageSchema";
 import type { Metadata } from "next";
 import { Button } from "@/components/ds/Button";
 import { Card } from "@/components/ds/Card";
 import { Tag } from "@/components/ds/Tag";
 import { Stat } from "@/components/ds/Stat";
 import { SectionHead } from "@/components/site/SectionHead";
-import { Placeholder } from "@/components/site/Placeholder";
-import { JsonLd } from "@/components/site/JsonLd";
 import { EXPERIENCE, SKILLS } from "@/data/projects";
-import { PERSON_JSON_LD } from "@/data/site";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMeta({
-  title: "About",
+  title: "About your freelance software engineer",
   description:
-    "Software engineer and independent consultant. Sites, dashboards, analytics and integrations for small and growing businesses.",
+    "Meet Theo Wallace, a Raleigh-based freelance software engineer and Virginia Tech graduate. Explore client web work, P.S., and cloud engineering experience.",
   path: "/about",
 });
 
 const PRINCIPLES = [
-  ["You own everything", "Code, hosting, analytics and CMS accounts are in your name from the first day, not mine."],
+  ["You own everything", "You get the code and access to the accounts your project depends on. Ownership is part of the scope."],
   [
     "Written scope first",
-    "A fixed price and a date before work starts. If scope changes, that is a new sentence in the document, not a surprise invoice.",
+    "You know what we are building, what it costs, and when to expect it. We discuss changes before taking on more work.",
   ],
   ["Plain language", "No stack opinions you did not ask for. I will tell you what it does and what it costs to keep running."],
-  ["Handover is the deliverable", "A build nobody on your team can edit is not finished."],
+  ["You can keep using what we build", "You get a walkthrough and the notes you need to use and maintain the work."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={PERSON_JSON_LD} />
+      <PageSchema name="About Theo Wallace" path="/about" type="ProfilePage" />
       <section className="wrap hero" style={{ paddingBottom: "var(--space-11)" }}>
         <div className="shead__k">About</div>
-        <h1 className="hero__h1">A software engineer who still builds on the side.</h1>
+        <h1 className="hero__h1">Work with an engineer who has built a business.</h1>
       </section>
 
       <section className="wrap" style={{ paddingBottom: "var(--section-y)" }}>
         <div className="split">
-          <Placeholder height={340} caption="Portrait, coming soon" />
+          <Card eyebrow="Your independent developer" title="Work directly with Theo Wallace" padding="lg">
+            <p>You work with the person designing, building, and handing over your software.</p>
+            <p>Based in Raleigh, North Carolina, with remote projects welcome. Your project starts with a written scope and ends with the code, access, and notes you need.</p>
+            <div style={{ marginTop: "var(--space-7)" }}>
+              <Button variant="secondary" href="/contact">Talk about your project</Button>
+            </div>
+          </Card>
           <div>
             <p style={{ font: "var(--type-body-lg)", color: "var(--text-body)" }}>
               I&apos;m Theo Wallace, a software engineer and independent consultant. I&apos;m a recent Virginia
@@ -47,9 +51,9 @@ export default function AboutPage() {
             <p style={{ font: "var(--type-body)", color: "var(--text-muted)", marginTop: "var(--space-7)" }}>
               I got here through my own projects. It started with Quikmint, a Stripe-to-crypto checkout I built in
               high school, and it kept going through P.S., the startup that taught me how to operate, and still
-              ship, when nothing about the situation was certain. Now I build and maintain software for small and
-              growing businesses: sites, dashboards, analytics setups, and the integrations that connect the tools
-              you already pay for.
+              ship, when nothing about the situation was certain. At P.S., that meant customer personalization, Shopify order tools, print-file generation,
+              catalog processing, and scheduled reminders. For Jack Nelson, it meant a portfolio site he could
+              update himself. Those are the experiences I bring to your project.
             </p>
             <div style={{ display: "flex", gap: "var(--space-4)", marginTop: "var(--space-9)", flexWrap: "wrap" }}>
               {SKILLS.map((t) => (
@@ -107,7 +111,7 @@ export default function AboutPage() {
 
       <section className="wrap section--tight">
         <div className="band">
-          <h2 className="band__h">Still reading? Let&apos;s talk.</h2>
+          <h2 className="band__h">Find out whether your project is a fit.</h2>
           <p className="band__p">Reach out and I&apos;ll let you know if I&apos;m the right fit.</p>
           <div style={{ marginTop: "var(--space-9)" }}>
             <Button size="lg" variant="inverse" iconRight="arrow-right" href="/contact">

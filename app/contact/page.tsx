@@ -9,7 +9,7 @@ import { Toast } from "@/components/ds/Toast";
 import { Button } from "@/components/ds/Button";
 import { CONTACT } from "@/data/site";
 
-type FormStatus = "idle" | "pending" | "sent";
+type FormStatus = "idle" | "draft";
 
 type FieldErrors = {
   name?: string;
@@ -34,29 +34,24 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
     const next = validate({ name, email, message });
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setStatus("pending");
-    // Idle → pending → sent. Swap this yield for a real fetch later.
-    await Promise.resolve();
-    setStatus("sent");
-    setName("");
-    setEmail("");
-    setMessage("");
+    const subject = encodeURIComponent(`Project enquiry from ${name.trim()}`);
+    const body = encodeURIComponent(`Name: ${name.trim()}\nReply to: ${email.trim()}\n\n${message.trim()}`);
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
+    setStatus("draft");
   };
-
-  const pending = status === "pending";
 
   return (
     <>
       <section className="wrap hero" style={{ paddingBottom: "var(--space-11)" }}>
         <div className="shead__k">Contact</div>
         <h1 className="hero__h1">Let&apos;s talk about what you need.</h1>
-        <p className="hero__lead">I read every message myself and reply within one business day.</p>
+        <p className="hero__lead">Tell me what you are trying to build or fix. You will hear directly from me.</p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: "var(--section-y)" }}>
@@ -64,7 +59,7 @@ export default function ContactPage() {
           <div style={{ display: "grid", gap: "var(--space-8)", alignContent: "start" }}>
             <Card padding="md" title="Prefer email?">
               <p style={{ marginTop: "var(--space-5)", marginBottom: 0 }}>
-                Opens your mail app with my address already filled in. Same reply time either way.
+                Opens your mail app with my address already filled in.
               </p>
               <div style={{ marginTop: "var(--space-7)" }}>
                 <Button size="lg" variant="secondary" iconLeft="mail" href={MAILTO_HREF} target="_blank" rel="noopener noreferrer">
@@ -113,7 +108,7 @@ export default function ContactPage() {
                 placeholder="Your name"
                 value={name}
                 error={errors.name}
-                disabled={pending}
+
                 onChange={(e) => {
                   setName(e.target.value);
                   if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
@@ -127,7 +122,7 @@ export default function ContactPage() {
                 placeholder="you@company.com"
                 value={email}
                 error={errors.email}
-                disabled={pending}
+
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
@@ -141,18 +136,18 @@ export default function ContactPage() {
                 placeholder="What are you trying to build or fix?"
                 value={message}
                 error={errors.message}
-                disabled={pending}
+
                 onChange={(e) => {
                   setMessage(e.target.value);
                   if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                 }}
               />
               <div style={{ display: "flex", gap: "var(--space-5)", alignItems: "center", flexWrap: "wrap" }}>
-                <Button type="submit" size="lg" iconRight={pending ? undefined : "arrow-right"} disabled={pending}>
-                  {pending ? "Sending…" : "Send it"}
+                <Button type="submit" size="lg" iconRight="arrow-right">
+                  Prepare an email
                 </Button>
                 <span style={{ font: "var(--type-caption)", color: "var(--text-subtle)" }}>
-                  No newsletter. I only use this to reply.
+                  This opens a draft in your mail app. Send it there to reach me.
                 </span>
               </div>
             </form>
@@ -160,12 +155,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {status === "sent" ? (
+      {status === "draft" ? (
         <div style={{ position: "fixed", right: "var(--space-9)", bottom: "var(--space-9)", zIndex: 70 }}>
           <Toast
-            tone="success"
-            title="Message sent"
-            message="I'll reply within one business day."
+            title="Finish in your mail app"
+            message="Send the draft to contact me. If your mail app did not open, use the email address on this page."
             onClose={() => setStatus("idle")}
           />
         </div>

@@ -42,7 +42,7 @@ export function Header() {
             <Link
               key={n.href}
               href={n.href}
-              className={"hdr__link" + (pathname === n.href ? " hdr__link--on" : "")}
+              className={"hdr__link" + ((pathname === n.href || pathname.startsWith(n.href + "/")) ? " hdr__link--on" : "")}
             >
               {n.label}
             </Link>
@@ -56,7 +56,7 @@ export function Header() {
           />
           <div className="hdr__cta">
             <Button size="sm" iconRight="arrow-right" href="/contact">
-              Book a call
+              Talk about your project
             </Button>
           </div>
           <div className="hdr__burger">
@@ -76,20 +76,20 @@ export function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={"mnav__link" + (pathname === n.href ? " mnav__link--on" : "")}
+                className={"mnav__link" + ((pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href + "/"))) ? " mnav__link--on" : "")}
                 style={{ animationDelay: `${40 + i * 35}ms` }}
                 onClick={() => setOpen(false)}
               >
                 <span className="mnav__label">{n.label}</span>
-                {pathname === n.href ? <span className="mnav__here">Here</span> : null}
+                {(pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href + "/"))) ? <span className="mnav__here">Here</span> : null}
               </Link>
             ))}
           </nav>
           <div className="mnav__foot">
             <Button block size="lg" iconRight="arrow-right" href="/contact" onClick={() => setOpen(false)}>
-              Book a call
+              Talk about your project
             </Button>
-            <p className="mnav__note">Thirty minutes. No deck, no obligation.</p>
+            <p className="mnav__note">Tell me what you need to build or fix.</p>
           </div>
         </div>
       ) : null}

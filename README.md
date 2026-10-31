@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Theo Wallace’s website
 
-## Getting Started
+Next.js 15 App Router, React 19, and TypeScript. The design system lives in `styles/ds/`; site content lives in `data/`.
 
-First, run the development server:
+## Local development
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Release checks
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run start
+# In another terminal:
+npm run check:seo
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The SEO smoke check verifies all nine sitemap pages, unique branded titles, self-referencing canonical URLs, descriptions, social metadata, JSON-LD, one H1 per page, internal links, image endpoints, robots.txt, and real 404 responses. Run it against production after deployment:
 
-## Learn More
+```sh
+npm run check:seo -- https://www.theojw.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Production and search
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+GitHub’s `main` branch deploys to the existing Vercel project. The canonical origin is `https://www.theojw.com`, matching the domain served by production. Keep `data/site.ts`, generated canonical URLs, and the sitemap aligned if the primary domain changes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each service has a static, linked detail page under `/services/`. Add services in `data/services.ts`; their pages and sitemap entries are generated automatically. Use factual project evidence and useful scope descriptions rather than keyword repetition or unsupported claims.
 
-## Deploy on Vercel
+Fonts are self-hosted in `public/fonts/` with their SIL Open Font Licenses. Social preview images use a local font too.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Search Console verification can be enabled with the existing property’s HTML verification token in the Vercel `GOOGLE_SITE_VERIFICATION` environment variable, followed by a deployment. DNS verification also works without code changes. An authenticated property owner can submit `https://www.theojw.com/sitemap.xml` and inspect the home and service URLs. The public sitemap and robots discovery work independently of Search Console access. Deployment does not guarantee indexing or rankings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form prepares a draft in the visitor’s mail application; it clearly asks the visitor to send the draft there. The email address is also available directly.

@@ -1,11 +1,10 @@
 "use client";
 
+import { PageSchema } from "@/components/site/PageSchema";
 import { useState } from "react";
 import { Button } from "@/components/ds/Button";
 import { Card } from "@/components/ds/Card";
-import { Tag } from "@/components/ds/Tag";
 import { Icon } from "@/components/ds/Icon";
-import { Badge } from "@/components/ds/Badge";
 import { Tabs } from "@/components/ds/Tabs";
 import { SectionHead } from "@/components/site/SectionHead";
 import { SERVICES } from "@/data/services";
@@ -16,10 +15,11 @@ export default function ServicesPage() {
 
   return (
     <>
+      <PageSchema name="Services" path="/services" type="CollectionPage" />
       <section className="wrap hero" style={{ paddingBottom: "var(--space-11)" }}>
         <div className="shead__k">Services</div>
-        <h1 className="hero__h1">Websites, dashboards, analytics, and the integrations that connect them.</h1>
-        <p className="hero__lead">Pick the one that sounds like your problem, or describe it and I will place it.</p>
+        <h1 className="hero__h1">Build around the way your business works.</h1>
+        <p className="hero__lead">A new website, a better way to manage work, or less time spent on repetitive tasks. Tell me what you need, and we can work out a practical way forward.</p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: "var(--section-y)" }}>
@@ -31,20 +31,18 @@ export default function ServicesPage() {
             <p style={{ font: "var(--type-body-lg)", color: "var(--text-muted)", marginTop: "var(--space-7)" }}>
               {svc.detail}
             </p>
-            <div style={{ display: "flex", gap: "var(--space-4)", marginTop: "var(--space-9)", flexWrap: "wrap" }}>
-              {svc.stack.map((t) => (
-                <Tag key={t}>{t}</Tag>
-              ))}
+            <div style={{ marginTop: "var(--space-7)" }}>
+              <Button variant="link" href={`/services/${svc.slug}`}>Explore {svc.label.toLowerCase()}</Button>
             </div>
             <div style={{ marginTop: "var(--space-10)" }}>
               <Button iconRight="arrow-right" href="/contact">
-                Start with this
+                Talk about your project
               </Button>
             </div>
           </div>
 
           <div className="g2">
-            <Card title="What you get" padding="md">
+            <Card title="How I can help" padding="md">
               <div style={{ display: "grid", gap: "var(--space-5)", marginTop: "var(--space-5)" }}>
                 {svc.deliverables.map((d) => (
                   <div key={d} style={{ display: "flex", gap: "var(--space-5)", alignItems: "flex-start" }}>
@@ -56,29 +54,16 @@ export default function ServicesPage() {
                 ))}
               </div>
             </Card>
-            <Card variant="sunken" title="How it is priced" padding="md">
-              <div style={{ display: "grid", gap: "var(--space-6)", marginTop: "var(--space-5)" }}>
-                <div>
-                  <Badge tone="outline">Project</Badge>
-                  <div style={{ marginTop: "var(--space-4)" }}>Fixed price agreed in writing before any work starts.</div>
-                </div>
-                <div>
-                  <Badge tone="accent">Retainer</Badge>
-                  <div style={{ marginTop: "var(--space-4)" }}>
-                    A monthly block of hours for changes, monitoring and small builds.
-                  </div>
-                </div>
-                <div style={{ font: "var(--type-mono-sm)", color: "var(--text-subtle)" }}>
-                  Rates are quoted per engagement after a scoping call.
-                </div>
-              </div>
+            <Card variant="sunken" title="What I have done" padding="md">
+              <p>{svc.evidence}</p>
+              <Button variant="link" href={svc.evidenceHref}>See the work</Button>
             </Card>
           </div>
         </div>
       </section>
 
       <section className="wrap section" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="All five" title="The full list, in plain terms." />
+        <SectionHead eyebrow="Ways to work together" title="Find the help you need." />
         <div className="rlist">
           {SERVICES.map((s, i) => (
             <div className="rlist__row rlist__row--action" key={s.key}>
@@ -87,8 +72,8 @@ export default function ServicesPage() {
                 <div className="rlist__t">{s.headline}</div>
                 <div className="rlist__d">{s.detail}</div>
               </div>
-              <Button variant="link" onClick={() => setActive(s.key)}>
-                Details
+              <Button variant="link" href={`/services/${s.slug}`}>
+                Explore this service
               </Button>
             </div>
           ))}
