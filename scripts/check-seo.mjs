@@ -10,6 +10,7 @@ const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 assert.equal(urls.length, 9, "all five main pages and four services are in the sitemap");
 assert.equal(new Set(urls).size, urls.length, "no duplicate sitemap URLs");
 const titles = new Set();
+const descriptions = new Set();
 const internalLinks = new Set();
 for (const url of urls) {
   assert.equal(new URL(url).origin, canonicalOrigin);
@@ -22,8 +23,18 @@ for (const url of urls) {
   assert(title?.includes("Theo"), `${path}: descriptive title`);
   assert(!titles.has(title), `${path}: unique title`);
   titles.add(title);
-  assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, `${path}: exactly one H1`);
-  assert(html.includes('name="description" content="'), `${path}: description`);
+  const headings = [...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
+  assert.equal(headings[0], 1, `${path}: first heading is H1`);
+  assert.equal(headings.lastIndexOf(1), 0, `${path}: exactly one H1`);
+  for (let i = 1; i < headings.length; i++) {
+    assert(headings[i] <= headings[i - 1] + 1, `${path}: skipped heading level from H${headings[i - 1]} to H${headings[i]}`);
+  }
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]?.trim();
+  assert(description, `${path}: description`);
+  const length = description.replace(/&(?:amp|lt|gt|quot|#x27);/g, " ").length;
+  assert(length >= 120 && length <= 160, `${path}: description is ${length} characters, expected 120–160`);
+  assert(!descriptions.has(description), `${path}: unique description`);
+  descriptions.add(description);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(new URL(canonical).href, new URL(url).href, `${path}: self canonical`);
   assert(!/<meta name="robots" content="[^"]*noindex/.test(html), `${path}: indexable`);
@@ -40,7 +51,7 @@ for (const url of urls) {
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)[^\"]*"/g)) {
     if (!href.startsWith("/_next/")) internalLinks.add(href);
   }
-  console.log(`PASS ${path}: title, canonical, metadata, structured data, H1`);
+  console.log(`PASS ${path}: title, canonical, metadata, structured data, heading order`);
 }
 for (const path of internalLinks) {
   const response = await fetch(`${base}${path}`);

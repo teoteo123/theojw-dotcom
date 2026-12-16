@@ -6,6 +6,7 @@ type Padding = "none" | "sm" | "md" | "lg";
 interface CommonProps {
   eyebrow?: ReactNode;
   title?: ReactNode;
+  titleAs?: "h2" | "h3";
   variant?: Variant;
   padding?: Padding;
   interactive?: boolean;
@@ -22,6 +23,7 @@ export function Card(props: DivProps | LinkProps) {
     children,
     eyebrow,
     title,
+    titleAs: Title = "h3",
     variant = "default",
     padding = "md",
     interactive = false,
@@ -43,7 +45,7 @@ export function Card(props: DivProps | LinkProps) {
   const inner = (
     <>
       {eyebrow ? <div className="tw-card__eyebrow">{eyebrow}</div> : null}
-      {title ? <h3 className="tw-card__title">{title}</h3> : null}
+      {title ? <Title className="tw-card__title">{title}</Title> : null}
       {children ? <div className="tw-card__body">{children}</div> : null}
       {footer ? <div className="tw-card__footer">{footer}</div> : null}
     </>

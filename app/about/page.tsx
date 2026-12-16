@@ -30,13 +30,12 @@ export default function AboutPage() {
     <>
       <PageSchema name="About Theo Wallace" path="/about" type="ProfilePage" />
       <section className="wrap hero" style={{ paddingBottom: "var(--space-11)" }}>
-        <div className="shead__k">About</div>
         <h1 className="hero__h1">Work with an engineer who has built a business.</h1>
       </section>
 
       <section className="wrap" style={{ paddingBottom: "var(--section-y)" }}>
         <div className="split">
-          <Card eyebrow="Your independent developer" title="Work directly with Theo Wallace" padding="lg">
+          <Card title="Work directly with Theo Wallace" titleAs="h2" padding="lg">
             <p>You work with the person designing, building, and handing over your software.</p>
             <p>Based in Raleigh, North Carolina, with remote projects welcome. Your project starts with a written scope and ends with the code, access, and notes you need.</p>
             <div style={{ marginTop: "var(--space-7)" }}>

@@ -3,7 +3,7 @@ export const SITE_URL = "https://www.theojw.com";
 export const SITE_NAME = "Theo Wallace";
 
 export const SITE_DESCRIPTION =
-  "Work with Theo Wallace, a freelance software engineer in Raleigh, NC, on websites, custom business tools, API integrations, workflow automation, and practical AI.";
+  "Work with Theo Wallace, a freelance software engineer in Raleigh, NC, to build a website, connect your tools, automate tasks, or test an AI prototype.";
 
 export const NAV = [
   { href: "/", label: "Home" },

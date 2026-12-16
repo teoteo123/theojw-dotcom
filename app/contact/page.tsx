@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, FormEvent } from "react";
 import { Card } from "@/components/ds/Card";
 import { Badge } from "@/components/ds/Badge";
@@ -49,17 +50,19 @@ export default function ContactPage() {
   return (
     <>
       <section className="wrap hero" style={{ paddingBottom: "var(--space-11)" }}>
-        <div className="shead__k">Contact</div>
-        <h1 className="hero__h1">Let&apos;s talk about what you need.</h1>
-        <p className="hero__lead">Tell me what you are trying to build or fix. You will hear directly from me.</p>
+        <h1 className="hero__h1">Tell me about your project.</h1>
+        <p className="hero__lead">
+          What would you like to build or fix? A few sentences about what you do and where you get stuck
+          are enough to start. You’ll hear directly from me.
+        </p>
       </section>
 
       <section className="wrap" style={{ paddingBottom: "var(--section-y)" }}>
         <div className="split">
           <div style={{ display: "grid", gap: "var(--space-8)", alignContent: "start" }}>
-            <Card padding="md" title="Prefer email?">
+            <Card padding="md" title="Email me directly" titleAs="h2">
               <p style={{ marginTop: "var(--space-5)", marginBottom: 0 }}>
-                Opens your mail app with my address already filled in.
+                Open a draft in your mail app or copy my address into your email service.
               </p>
               <div style={{ marginTop: "var(--space-7)" }}>
                 <Button size="lg" variant="secondary" iconLeft="mail" href={MAILTO_HREF} target="_blank" rel="noopener noreferrer">
@@ -87,19 +90,20 @@ export default function ContactPage() {
               </div>
             </Card>
 
-            <Card variant="sunken" padding="md" title="Availability">
+            <Card variant="sunken" padding="md" title="Availability" titleAs="h2">
               <div style={{ marginTop: "var(--space-5)" }}>
                 <Badge tone="success" dot>
                   Taking new work
                 </Badge>
               </div>
               <p style={{ marginTop: "var(--space-6)", marginBottom: 0, font: "var(--type-body-sm)", color: "var(--text-muted)" }}>
-                What is broken or missing, roughly when you need it, and who will own it after is plenty to start.
+                I’m based in Raleigh, NC, and work remotely. If you have a launch date in mind, include it
+                so I can check whether your project fits my schedule.
               </p>
             </Card>
           </div>
 
-          <Card padding="lg">
+          <Card padding="lg" title="Draft your message" titleAs="h2">
             <form noValidate onSubmit={submit} style={{ display: "grid", gap: "var(--space-8)" }}>
               <Input
                 label="Name"
@@ -132,7 +136,7 @@ export default function ContactPage() {
                 label="Message"
                 required
                 rows={6}
-                hint="A few sentences is plenty."
+                hint="A public link to your site can help. Leave out passwords and customer details."
                 placeholder="What are you trying to build or fix?"
                 value={message}
                 error={errors.message}
@@ -152,6 +156,44 @@ export default function ContactPage() {
               </div>
             </form>
           </Card>
+        </div>
+      </section>
+
+      <section className="wrap section" style={{ paddingTop: 0 }}>
+        <div className="split">
+          <h2 className="shead__t">What should you include?</h2>
+          <div>
+            <p>
+              Pick one task you’d like to make easier. Tell me who does it, which tools they use, and
+              what you’d like to change. Here’s an example.
+            </p>
+            <p>
+              “We copy orders from Shopify into a spreadsheet every morning. When a customer changes
+              an order, the print team sometimes works from the old version. Can we flag those changes
+              before anything goes to print?”
+            </p>
+            <p>
+              For a website, tell me what visitors should be able to do and who will update the content.
+              You can <Link href="/work">browse past projects</Link> and point to a feature you like.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap section" style={{ paddingTop: 0 }}>
+        <div className="split">
+          <h2 className="shead__t">What happens after you email?</h2>
+          <div>
+            <p>
+              I’ll tell you where my experience fits and what I need to check. For example, if you want
+              to <Link href="/services/api-integrations-automation">connect two tools</Link>, we’ll look
+              at what information each one can share.
+            </p>
+            <p>
+              If we decide to work together, we’ll agree in writing on what I’ll build, what it will cost,
+              and when you can expect it. You’ll get to review the work as it takes shape.
+            </p>
+          </div>
         </div>
       </section>
 
