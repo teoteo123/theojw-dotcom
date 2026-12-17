@@ -69,15 +69,14 @@ button,input,select,textarea{font:inherit;color:inherit}
     transition-duration:200ms!important;
     scroll-behavior:auto!important;
   }
-  .tw-dialog__panel,.mnav,.tw-toast{
+  .tw-dialog__panel,.tw-toast{
     animation-name:tw-fade!important;
     transform:none!important;
   }
-  .mnav__link{opacity:1!important;animation:none!important;transform:none!important}
 }
 
 @media (prefers-reduced-transparency:reduce){
-  .hdr,.tw-dialog__panel{
+  .tw-dialog__panel{
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
     background:var(--bg-surface)!important;
@@ -85,7 +84,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 
 @media (prefers-contrast:more){
-  .hdr,.hdr--open{
+  .hdr{
     background:var(--bg-surface)!important;
     border-bottom:1px solid var(--border-strong);
   }

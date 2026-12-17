@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Button, Card } from "@/components/ds";
+import { Button } from "@/components/ds/Button";
 import { PageSchema } from "@/components/site/PageSchema";
 import { JsonLd } from "@/components/site/JsonLd";
-import { SectionHead } from "@/components/site/SectionHead";
 import { SERVICES } from "@/data/services";
 import { SITE_URL } from "@/data/site";
 import { pageMeta } from "@/lib/metadata";
@@ -41,37 +40,37 @@ export default async function ServicePage({ params }: Props) {
       provider: { "@id": `${SITE_URL}/#person` },
       mainEntityOfPage: { "@id": `${SITE_URL}${path}#webpage` },
     }} />
-    <section className="wrap hero">
-      <nav className="shead__k" aria-label="Breadcrumb">
-        <Link href="/">Home</Link> / <Link href="/services">Services</Link> / <span aria-current="page">{service.label}</span>
-      </nav>
-      <h1 className="hero__h1">{service.headline}</h1>
-      <p className="hero__lead">{service.detail}</p>
-      <p className="hero__lead">Work directly with Theo Wallace, a freelance software engineer in Raleigh, NC. Available for remote projects.</p>
-      <div className="hero__cta"><Button size="lg" iconRight="arrow-right" href="/contact">Talk about your project</Button></div>
-    </section>
-    <section className="wrap section--tight">
-      <div className="split">
-        <div>
-          <SectionHead eyebrow="Your project" title="Agree on a practical starting point." />
-          <p>{service.approach}</p>
-        </div>
-        <Card title="What your scope can include" padding="lg">
-          <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
-          <p>We agree on the deliverables, cost, and timeline before work begins.</p>
-        </Card>
+    <div className="wrap page">
+      <div>
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link> / <Link href="/services">Services</Link> / <span aria-current="page">{service.label}</span>
+        </nav>
+        <h1 className="hero__h1">{service.headline}</h1>
+        <p className="hero__lead">{service.detail}</p>
       </div>
-    </section>
-    <section className="wrap section">
-      <SectionHead eyebrow="Relevant experience" title="See where the experience comes from." />
-      <p>{service.evidence}</p>
-      <Button variant="link" href={service.evidenceHref}>See the project work</Button>
-    </section>
-    <section className="wrap section--tight">
-      <SectionHead eyebrow="Related services" title="Connect the rest of your project." />
-      <div className="g3">{SERVICES.filter((s) => s.key !== service.key).map((s) =>
-        <Card key={s.key} title={s.label} href={`/services/${s.slug}`} interactive>{s.detail}</Card>
-      )}</div>
-    </section>
+      <section className="split section">
+        <h2 className="shead__t">What your scope can include</h2>
+        <div>
+          <ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+          <p>{service.approach}</p>
+          <Button href="/contact">Discuss your project</Button>
+        </div>
+      </section>
+      <section className="split section">
+        <h2 className="shead__t">Past work</h2>
+        <div>
+          <p>{service.evidence}</p>
+          <Link href={service.evidenceHref}>{service.evidenceLink}</Link>
+        </div>
+      </section>
+      <section className="split section">
+        <h2 className="shead__t">Other services</h2>
+        <nav className="link-list" aria-label="Other services">
+          {SERVICES.filter((s) => s.key !== service.key).map((s) => (
+            <Link key={s.key} href={`/services/${s.slug}`}>{s.label}</Link>
+          ))}
+        </nav>
+      </section>
+    </div>
   </>;
 }

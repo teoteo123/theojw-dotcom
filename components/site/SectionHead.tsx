@@ -1,13 +1,10 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
-export function SectionHead({ eyebrow, title, aside }: { eyebrow?: ReactNode; title: ReactNode; aside?: ReactNode }) {
+export function SectionHead({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
     <div className="shead">
-      <div>
-        {eyebrow ? <div className="shead__k">{eyebrow}</div> : null}
-        <h2 className="shead__t">{title}</h2>
-      </div>
-      {aside ? <div>{aside}</div> : null}
+      <h2 className="shead__t">{title}</h2>
+      {aside && <div className="shead__aside">{aside}</div>}
     </div>
   );
 }

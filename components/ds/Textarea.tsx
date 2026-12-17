@@ -24,10 +24,15 @@ export function Textarea({ label, hint, error, required = false, rows = 5, id, c
         rows={rows}
         className={["tw-control", "tw-textarea", error ? "tw-control--invalid" : ""].filter(Boolean).join(" ")}
         aria-invalid={error ? "true" : undefined}
+        aria-describedby={error || hint ? fid + "-d" : undefined}
         required={required}
         {...rest}
       />
-      {error ? <div className="tw-field__error">{error}</div> : hint ? <div className="tw-field__hint">{hint}</div> : null}
+      {error || hint ? (
+        <div id={fid + "-d"} className={error ? "tw-field__error" : "tw-field__hint"}>
+          {error || hint}
+        </div>
+      ) : null}
     </div>
   );
 }

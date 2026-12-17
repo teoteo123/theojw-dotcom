@@ -13,6 +13,8 @@
   --fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-16:16px;--fs-18:18px;
   --fs-20:20px;--fs-24:24px;--fs-30:30px;--fs-38:38px;--fs-48:48px;--fs-60:60px;--fs-76:76px;
 
+  --fs-intro:clamp(var(--fs-38),5.1cqi,var(--fs-60));
+
   --weight-regular:400;--weight-medium:500;--weight-semibold:600;
   --weight-bold:700;--weight-black:800;
 
@@ -57,4 +59,5 @@
   --measure-prose:68ch;
   --measure-narrow:48ch;
   --measure-lead:36ch;
+  --measure-title:24ch;
 }
