@@ -23,7 +23,7 @@ export const FREELANCE_SITES = [
     href: "https://www.theofferingmarketing.com/",
     logo: "/portfolio/the-offering.png",
     description:
-      "A photography portfolio for a Charleston marketing studio, featuring shoots for restaurants and wellness brands. Prospective clients can explore services and request a consultation.",
+      "The Offering is a Charleston marketing agency for hospitality, wellness, and lifestyle brands. Its site lets prospective clients explore brand strategy and social media services, browse recent work, and request a consultation.",
   },
   {
     key: "jack-nelson-art",

@@ -34,9 +34,9 @@ export default function AboutPage() {
               I built the tools that connected those steps.
             </p>
             <p>
-              My <Link href="/portfolio">freelance web work</Link> includes a tour booking site for
-              Chicora Tours, a photography portfolio for The Offering, and an online gallery for
-              artist Jack Nelson.
+              My <Link href="/portfolio">freelance web work</Link> includes a booking site for
+              Chicora Tours, an agency website for The Offering, and an online gallery for artist
+              Jack Nelson.
             </p>
           </div>
         </section>

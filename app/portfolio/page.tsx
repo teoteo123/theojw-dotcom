@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/metadata";
 export const metadata: Metadata = pageMeta({
   title: "Freelance web portfolio",
   description:
-    "Visit the websites Theo Wallace built for Chicora Tours, Charleston marketing studio The Offering, and artist Jack Nelson, and see how each one works.",
+    "Explore Theo Wallace’s freelance websites for Chicora Tours, Charleston marketing agency The Offering, and artist Jack Nelson.",
   path: "/portfolio",
 });
 
