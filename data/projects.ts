@@ -15,7 +15,7 @@ export const FREELANCE_SITES = [
     href: "https://www.chicoratours.com/",
     logo: "/portfolio/chicora-tours.png",
     description:
-      "A guide to walking, driving, and private tours in Charleston. Visitors can compare itineraries, book a tour, or ask the concierge to plan a group trip.",
+      "A booking site for a tour company based in Charleston, South Carolina. Visitors can compare itineraries, book a tour, or ask the concierge to plan a group trip.",
   },
   {
     key: "the-offering",
