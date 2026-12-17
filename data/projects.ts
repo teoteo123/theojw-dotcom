@@ -15,7 +15,7 @@ export const FREELANCE_SITES = [
     href: "https://www.chicoratours.com/",
     logo: "/portfolio/chicora-tours.png",
     description:
-      "I built a site where visitors to Charleston can compare walking, driving, and private tours. They can book through FareHarbor or ask the concierge to plan a group itinerary.",
+      "A guide to walking, driving, and private tours in Charleston. Visitors can compare itineraries, book a tour, or ask the concierge to plan a group trip.",
   },
   {
     key: "the-offering",
@@ -23,7 +23,7 @@ export const FREELANCE_SITES = [
     href: "https://www.theofferingmarketing.com/",
     logo: "/portfolio/the-offering.png",
     description:
-      "I built this Charleston marketing studio’s portfolio around its photography for restaurants and wellness brands. Prospective clients can browse packages and request a consultation.",
+      "A photography portfolio for a Charleston marketing studio, featuring shoots for restaurants and wellness brands. Prospective clients can explore services and request a consultation.",
   },
   {
     key: "jack-nelson-art",
@@ -31,7 +31,7 @@ export const FREELANCE_SITES = [
     href: "https://www.jacknelsonart.com/",
     logo: "/portfolio/jack-nelson.png",
     description:
-      "I designed and built an online gallery that Jack can update whenever he finishes a painting. I also set up Google Analytics and Tag Manager so he can see how visitors use the site.",
+      "An online gallery of Jack Nelson’s contemporary paintings. Visitors can browse his work and contact him about buying an original or commissioning a piece.",
   },
 ];
 
