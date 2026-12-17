@@ -8,40 +8,34 @@ export interface Project {
   detail: string;
 }
 
-export const PROJECTS: Project[] = [
+export const FREELANCE_SITES = [
   {
     key: "chicora-tours",
     title: "Chicora Tours",
-    role: "Web developer",
-    period: "2026",
     href: "https://www.chicoratours.com/",
+    logo: "/portfolio/chicora-tours.png",
     description:
-      "Visitors to Charleston can compare walking, driving, and private tours on the site and book through FareHarbor.",
-    detail:
-      "Travelers can also ask the concierge to plan a group itinerary and browse local guides before their trip.",
+      "I built a site where visitors to Charleston can compare walking, driving, and private tours. They can book through FareHarbor or ask the concierge to plan a group itinerary.",
   },
   {
     key: "the-offering",
     title: "The Offering",
-    role: "Web developer",
-    period: "2026",
     href: "https://www.theofferingmarketing.com/",
+    logo: "/portfolio/the-offering.png",
     description:
-      "I built this Charleston marketing studio’s portfolio around its photo shoots for restaurants and wellness brands.",
-    detail:
-      "Visitors can browse the studio’s services, choose a package, and request a consultation through the site.",
+      "I built this Charleston marketing studio’s portfolio around its photography for restaurants and wellness brands. Prospective clients can browse packages and request a consultation.",
   },
   {
     key: "jack-nelson-art",
-    title: "Jack Nelson’s art portfolio",
-    role: "Designer and developer",
-    period: "2026",
+    title: "Jack Nelson",
     href: "https://www.jacknelsonart.com/",
+    logo: "/portfolio/jack-nelson.png",
     description:
-      "I designed and built a portfolio where Jack can publish new artwork himself.",
-    detail:
-      "Jack uploads pieces through a content management system. I connected Google Analytics and Tag Manager so he can see how visitors use the site.",
+      "I designed and built an online gallery that Jack can update whenever he finishes a painting. I also set up Google Analytics and Tag Manager so he can see how visitors use the site.",
   },
+];
+
+export const PROJECTS: Project[] = [
   {
     key: "ps",
     title: "P.S.",

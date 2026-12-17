@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ds/Button";
-import { ProjectTitle } from "@/components/site/ProjectTitle";
 import { SectionHead } from "@/components/site/SectionHead";
 import { SERVICES } from "@/data/services";
-import { PROJECTS } from "@/data/projects";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/data/site";
 import { pageMeta } from "@/lib/metadata";
 
@@ -26,18 +24,6 @@ export default function Home() {
             update yourself and tools that process orders, prepare print files, and send reminders.
           </p>
           <Button size="lg" href="/contact">Talk about your project</Button>
-        </div>
-      </section>
-
-      <section className="split section">
-        <SectionHead title="Selected work" aside={<Link href="/work">View all projects</Link>} />
-        <div className="entries">
-          {PROJECTS.slice(0, 2).map((project) => (
-            <article key={project.key}>
-              <h3><ProjectTitle project={project} /></h3>
-              <p>{project.description}</p>
-            </article>
-          ))}
         </div>
       </section>
 

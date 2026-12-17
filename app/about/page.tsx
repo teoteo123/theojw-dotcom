@@ -31,8 +31,12 @@ export default function AboutPage() {
             </p>
             <p>
               Each customer’s message had to make it from the card editor to the right print file.
-              I built the tools that connected those steps. Today I help small businesses solve
-              similar problems.
+              I built the tools that connected those steps.
+            </p>
+            <p>
+              My <Link href="/portfolio">freelance web work</Link> includes a tour booking site for
+              Chicora Tours, a photography portfolio for The Offering, and an online gallery for
+              artist Jack Nelson.
             </p>
           </div>
         </section>

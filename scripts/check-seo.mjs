@@ -7,8 +7,9 @@ const sitemap = await fetch(`${base}/sitemap.xml`).then((r) => {
   return r.text();
 });
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-assert.equal(urls.length, 9, "all five main pages and four services are in the sitemap");
+assert.equal(urls.length, 10, "all six main pages and four services are in the sitemap");
 assert.equal(new Set(urls).size, urls.length, "no duplicate sitemap URLs");
+assert(urls.includes(`${canonicalOrigin}/portfolio`), "portfolio in sitemap");
 const titles = new Set();
 const descriptions = new Set();
 const internalLinks = new Set();

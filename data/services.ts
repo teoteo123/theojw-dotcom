@@ -25,9 +25,9 @@ export const SERVICES: Service[] = [
     label: "Websites and apps",
     headline: "Launch a website you can update yourself",
     detail: "Show your work, take orders, or let customers personalize a product. I can design and build the site and give you a way to update it as your business changes.",
-    evidence: "I built Jack Nelson’s portfolio so he could upload artwork himself. At P.S., I built a card editor that let customers personalize their orders.",
-    evidenceHref: "/work#jack-nelson-art",
-    evidenceLink: "Read about Jack’s portfolio",
+    evidence: "Visitors can book a Charleston tour on the Chicora Tours site or request a consultation after browsing The Offering’s photography. I also built a gallery that artist Jack Nelson updates himself.",
+    evidenceHref: "/portfolio",
+    evidenceLink: "View my web portfolio",
     deliverables: ["Page designs and a working site", "An editor for your content", "Visitor analytics", "Launch and a walkthrough"],
   },
   {

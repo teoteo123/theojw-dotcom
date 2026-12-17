@@ -111,7 +111,7 @@ export default function ContactPage() {
           </p>
           <p>
             For a website, tell me what visitors should be able to do and who will update the content.
-            You can <Link href="/work">browse past projects</Link> and point to a feature you like.
+            You can <Link href="/portfolio">browse my web portfolio</Link> and point to a feature you like.
           </p>
         </div>
       </section>

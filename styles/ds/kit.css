@@ -69,6 +69,20 @@ main a:not(.tw-btn):hover{text-decoration-color:currentColor}
 .entries h3 + p,.byline{margin-top:var(--space-4)}
 .byline{color:var(--text-muted);font:var(--type-body-sm)}
 .link-list{gap:var(--space-6);font:var(--type-heading-3)}
+.project-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-5) var(--space-8)}
+.project-links a{scroll-margin-top:var(--section-y)}
+.portfolio{list-style:none;padding:0;margin:0;display:grid;gap:var(--space-9)}
+.portfolio__item{align-items:center;margin:0}
+.portfolio__identity{display:flex;align-items:center;gap:var(--space-5)}
+.portfolio__identity a{display:inline-block;margin-top:var(--space-2);font:var(--type-body-sm);overflow-wrap:anywhere}
+.portfolio__identity .tw-icon{vertical-align:middle}
+.portfolio__logo{flex:none;width:var(--space-11);height:auto;border-radius:var(--radius-media)}
+/* The tree and lettering are black on transparent. */
+#chicora-tours .portfolio__logo{background:var(--n-0)}
+@media (min-width:640px){
+  .portfolio__logo{width:var(--space-13)}
+  .portfolio__identity{gap:var(--space-7)}
+}
 .contact-form{display:grid;gap:var(--space-7);align-content:start}
 .contact-form .tw-control{font-size:var(--fs-16)}
 .contact-form .tw-field__hint{color:var(--text-muted)}
